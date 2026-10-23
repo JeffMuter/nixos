@@ -133,7 +133,7 @@
           tmux new-session -d -s "$session_name" -c "$selected"
 
           tmux rename-window -t "$session_name:0" "claude"
-          tmux send-keys -t "$session_name:0" "cd $selected && nix-shell" C-m
+          tmux send-keys -t "$session_name:0" "cd $selected" C-m
           sleep 1
           tmux send-keys -t "$session_name:0" "claude" C-m
           

@@ -66,10 +66,8 @@ in
     unzip
     xclip
     jq
-    yt-dlp # videoclear - until it has its own dev shell
     docker-credential-helpers
     gofumpt
-    firebase-tools # jeffmuter-portfolio deploys - until it has its own dev shell
     sqlite
     ripgrep
     cargo # the rust package manager, htmx-lsp depends on this because its built by the primeagen... smh
