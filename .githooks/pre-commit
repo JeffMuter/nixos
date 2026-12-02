@@ -3,6 +3,8 @@
 # evaluates. Skip once with: git commit --no-verify
 set -euo pipefail
 
+if [[ -x "$HOME/.bashScripts/secret-scan" ]]; then "$HOME/.bashScripts/secret-scan"; fi
+
 mapfile -t files < <(git diff --cached --name-only --diff-filter=ACM -- '*.nix' | grep -v 'hardware-configuration\.nix$' || true)
 if (( ${#files[@]} )) && ! command -v nixfmt >/dev/null; then
   echo "pre-commit: nixfmt not installed - skipping format check" >&2
