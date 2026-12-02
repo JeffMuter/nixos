@@ -54,7 +54,7 @@ in
     gitleaks # .githooks/pre-commit (dotfiles)
     shellcheck # .githooks/pre-commit (dotfiles)
     age # secrets-backup / secrets-restore (dotfiles)
-    neovim-unwrapped
+    unstable.neovim-unwrapped # 0.12: nvim-treesitter main needs vim.list
     tree-sitter
     tmux
     unstable.go
