@@ -9,8 +9,7 @@
   # Release this machine was first installed with - never bump it.
   system.stateVersion = "24.11";
 
-  # Tailscale client (reach the Ubuntu homelab). Native only: the WSL host
-  # uses the Windows Tailscale install, which WSL shares.
+  # Tailscale client (reach the Ubuntu homelab).
   services.tailscale = {
     enable = true;
     useRoutingFeatures = "client";
