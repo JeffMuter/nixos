@@ -29,7 +29,7 @@ scripts/nix-usage      when was each declared package last used
 check                  pre-switch check (see below)
 install.sh, NEW-MACHINE.md   new machine in one command
 .githooks/pre-commit   nixfmt + every host evaluates
-.github/workflows/     ci.yml (build both hosts per push), update.yml (weekly lock-bump PR)
+.github/workflows/     ci.yml (build both hosts per push)
 ```
 
 ## Changing the system
@@ -46,8 +46,7 @@ install.sh, NEW-MACHINE.md   new machine in one command
 - Define each option in **one** place - e.g. `time.timeZone` lives only in
   `common.nix`; duplicates in two modules break the moment one changes.
 - `system.stateVersion` is per host and is never bumped.
-- Updates are deliberate: `nix flake update` + check, or merge the weekly PR from
-  `update.yml`. Nothing changes because "the internet moved".
+- Updates are deliberate: `nix flake update` + check. Nothing changes because "the internet moved".
 
 ## Keep the global system small
 
