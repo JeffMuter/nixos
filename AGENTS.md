@@ -23,7 +23,7 @@ modules/common.nix     every machine: packages, user, programs, docker, direnv, 
 modules/zsh.nix        shell: oh-my-zsh, sync functions, startup greeting
 modules/desktop-hyprland.nix   Hyprland desktop (native hosts)
 hosts/<host>/          per machine: WSL or bootloader settings, stateVersion, hardware
-pkgs/                  local derivations (retrosmart-cursors)
+pkgs/                  local derivations (retrosmart-cursors, say-clip)
 templates/devshell/    per-repo dev shell (nix flake init -t ~/nixos#devshell)
 scripts/nix-usage      when was each declared package last used
 check                  pre-switch check (see below)
@@ -47,6 +47,16 @@ install.sh, NEW-MACHINE.md   new machine in one command
   `common.nix`; duplicates in two modules break the moment one changes.
 - `system.stateVersion` is per host and is never bumped.
 - Updates are deliberate: `nix flake update` + check. Nothing changes because "the internet moved".
+
+## Read aloud (emerald-work only)
+
+`pkgs/say-clip/` - `say-clip` reads the Windows clipboard aloud with Piper, fully local
+(`/copy` in Claude Code puts the last reply on the clipboard; run again to stop).
+A user service (`systemd.user.services.say-clip` in `hosts/emerald-work`) keeps the voice
+loaded so speech starts fast. The hotkey is a Windows shortcut that nix can't declare:
+`say-clip-hotkey` (dotfiles `bashScripts`) creates it and `bootstrap.sh` runs it on WSL.
+Voices are pinned by hash in `pkgs/say-clip/default.nix`; mind each voice's licence (this
+is a work machine) and add the licence in the comment when adding one.
 
 ## Keep the global system small
 
