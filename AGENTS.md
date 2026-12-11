@@ -53,7 +53,7 @@ install.sh, NEW-MACHINE.md   new machine in one command
 `pkgs/say-clip/` - `say-clip` reads the Windows clipboard aloud with Piper, fully local
 (`/copy` in Claude Code puts the last reply on the clipboard; run again to stop).
 A user service (`systemd.user.services.say-clip` in `hosts/emerald-work`) keeps the voice
-loaded so speech starts fast. The hotkey is a Windows shortcut that nix can't declare:
+loaded so speech starts fast. The hotkey is **F8**, a Windows shortcut that nix can't declare:
 `say-clip-hotkey` (dotfiles `bashScripts`) creates it and `bootstrap.sh` runs it on WSL.
 Voices are pinned by hash in `pkgs/say-clip/default.nix`; mind each voice's licence (this
 is a work machine) and add the licence in the comment when adding one.

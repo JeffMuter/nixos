@@ -12,7 +12,7 @@ in
   wsl.enable = true;
   wsl.defaultUser = "emerald";
 
-  # say-clip: read the Windows clipboard aloud (Ctrl+Alt+R, see pkgs/say-clip)
+  # say-clip: read the Windows clipboard aloud (F8, see pkgs/say-clip)
   environment.systemPackages = [ say-clip ];
   systemd.user.services.say-clip = {
     description = "Piper voice kept loaded for say-clip";

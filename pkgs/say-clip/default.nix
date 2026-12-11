@@ -1,7 +1,7 @@
 # say-clip: read the Windows clipboard aloud, fully local (Piper). WSL only.
 #
 # Hotkey: not nix-managed, it is a Windows shortcut. `say-clip-hotkey` (dotfiles,
-# bashScripts) creates it and bootstrap.sh runs it on WSL. Default Ctrl+Alt+R.
+# bashScripts) creates it and bootstrap.sh runs it on WSL. Default F8.
 {
   lib,
   writeShellApplication,
